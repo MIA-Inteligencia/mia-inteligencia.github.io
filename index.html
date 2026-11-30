@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIA — Inteligência de Vendas Personalizada</title>
+<meta name="description" content="MIA é uma assistente de vendas com inteligência artificial que conversa no WhatsApp com a sua marca, o seu tom e o seu catálogo. Atende representantes e clientes 24 horas por dia, com dados reais do seu sistema.">
+<meta name="theme-color" content="#14324B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MIA — Inteligência de Vendas Personalizada">
+<meta property="og:description" content="Plataforma de IA conversacional, com a sua marca, seu tom, seu catálogo. Vende no WhatsApp 24 horas por dia com dados reais do seu negócio.">
+<meta property="og:url" content="https://mia-inteligencia.github.io/">
+<meta property="og:image" content="https://mia-inteligencia.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, but for business buyers: calm, exact, confident
+   IDEA   the product is a WhatsApp conversation, so the page is built from real, crisp chat screens
+   PICTURE the hero phone running a live sale from "oi" to order, with Mia standing beside it
+   COLOUR white ground, MIA navy as the dominant field, cyan support, teal for the WhatsApp action
+   TYPE   Oswald (the MIA deck lettering) + Source Sans 3
+   LAYOUT laptop: copy left, phone + Mia right; phone: copy, then phone, persona hidden */
+:root{
+  --navy:#14324B;--navy-d:#0C2133;--cyan:#29A8E0;--cyan-d:#1A78B4;--teal:#0F7F85;--teal-d:#0B6A6F;
+  --ink:#16222E;--mute:#5A6673;--line:#E2E8EF;--tint:#F3F6FA;--bg:#fff;
+  --display:'Oswald','Arial Narrow',sans-serif;--body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  --gut:max(5vw,20px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.in{max-width:1200px;margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+section{padding-block:clamp(72px,9vw,120px)}
+h1,h2{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:-.005em;line-height:1.04;color:var(--navy)}
+h1{font-size:clamp(40px,5.2vw,64px)}
+h2{font-size:clamp(32px,3.8vw,46px)}
+h3{font-size:19px;font-weight:700;line-height:1.3;color:var(--navy)}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--mute);max-width:34em;margin-top:18px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.head .lede{margin-top:0}
+@media(max-width:820px){.head{grid-template-columns:1fr}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 17px var(--body);text-decoration:none;border-radius:999px;padding:14px 24px;transition:background .2s,box-shadow .2s,color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn-wa{background:var(--teal);color:#fff}
+.btn-wa:hover{background:var(--teal-d)}
+.btn-line{color:var(--navy);box-shadow:inset 0 0 0 1.5px #C9D4E0}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,box-shadow .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:60px}
+.brand{position:relative;display:block;height:22px;flex:none}
+.brand img{height:22px;width:auto;transition:opacity .3s}
+.brand .dk{position:absolute;inset:0;opacity:0}
+header.scrolled .brand .dk{opacity:1}header.scrolled .brand .lt{opacity:0}
+.nav ul{display:flex;gap:28px;list-style:none;margin-left:auto}
+.nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:rgba(255,255,255,.78);transition:color .2s}
+.nav ul a:hover{color:#fff}
+header.scrolled .nav ul a{color:var(--mute)}
+header.scrolled .nav ul a:hover{color:var(--navy)}
+.nav .btn{padding:8px 16px;font-size:14.5px;flex:none}
+.menu-btn{display:none;width:40px;height:40px;border:0;background:none;border-radius:10px;cursor:pointer;color:#fff;place-items:center;flex:none}
+.menu-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+header.scrolled .menu-btn,header.open .menu-btn{color:var(--navy)}
+@media(max-width:900px){
+  .nav{gap:12px}
+  .nav .btn{margin-left:auto}
+  .menu-btn{display:grid}
+  .nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;margin:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(12,33,51,.3);padding:6px max(var(--gut),env(safe-area-inset-left,0px)) 14px}
+  header.open .nav ul{display:flex}
+  .nav ul a{display:block;padding:13px 0;font-size:17px;color:var(--navy)!important;border-bottom:1px solid var(--line)}
+  .nav ul li:last-child a{border-bottom:0}
+  header.open{background:#fff;border-bottom-color:var(--line)}
+  header.open .brand .dk{opacity:1}header.open .brand .lt{opacity:0}
+}
+@media(max-width:380px){.nav .btn{padding:8px 12px;font-size:13.5px}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;padding:60px 0 0;overflow:hidden;color:#fff;
+  background:radial-gradient(60% 70% at 78% 62%,rgba(41,168,224,.38) 0%,rgba(41,168,224,0) 70%),radial-gradient(50% 60% at 8% 0%,rgba(41,168,224,.14) 0%,rgba(41,168,224,0) 70%),linear-gradient(160deg,#0B1F31 0%,#14324B 55%,#17405F 100%)}
+.hero::before{content:"";position:absolute;right:-4%;top:8%;width:62%;height:84%;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(120,200,240,.38) 1.3px,transparent 1.6px);background-size:18px 16px;
+  -webkit-mask:radial-gradient(closest-side,#000 25%,transparent 100%);mask:radial-gradient(closest-side,#000 25%,transparent 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.08)}
+.hero .in{position:relative;z-index:1;flex:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px}
+.hero-copy{align-self:center;padding-block:32px 48px}
+.persona-m{display:none}
+.hero h1{color:#fff;font-size:clamp(44px,5.4vw,76px);line-height:1}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero .lede{color:#BCD0E0;font-size:clamp(18px,1.6vw,21px);max-width:30em}
+.hero .btn-line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.hero .btn-line:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.hero .btn-wa{background:#13A3A8;box-shadow:0 14px 30px -10px rgba(19,163,168,.7)}
+.hero .btn-wa:hover{background:#0F8E93}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);max-width:540px}
+.facts b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(22px,2.1vw,28px);color:#fff;line-height:1.1}
+.facts span{font-size:15px;color:#94AFC5;line-height:1.35;display:block;margin-top:4px}
+.stage{position:relative;align-self:stretch;min-height:440px}
+.stage .persona{position:absolute;right:-2%;bottom:0;height:min(88%,800px);width:auto;max-width:none;z-index:0;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
+.stage .phone{position:absolute;left:4%;bottom:0;z-index:2;height:min(calc(100% - 36px),660px);width:316px;box-shadow:0 0 0 1.5px rgba(255,255,255,.14),0 40px 80px -10px rgba(0,0,0,.55)}
+.toast{position:absolute;z-index:3;left:calc(4% + 240px);bottom:17%;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px 12px 12px;
+  box-shadow:0 20px 40px -12px rgba(0,0,0,.45);min-width:230px;max-width:280px;transition:opacity .35s,transform .35s;opacity:0;transform:translateY(8px)}
+.toast.on{opacity:1;transform:none}
+.toast .ic{width:38px;height:38px;border-radius:12px;background:#E5F4FC;display:grid;place-items:center;flex:none}
+.toast .ic svg{width:20px;height:20px;stroke:var(--cyan-d);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.toast small{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.toast b{display:block;font-size:15px;line-height:1.25;color:var(--navy)}
+.toast.done .ic{background:#DDF3EE}.toast.done .ic svg{stroke:var(--teal)}
+@media(max-width:1180px){.stage .persona{right:-10%}.toast{left:calc(4% + 200px)}}
+@media(min-width:961px){.hero{height:100vh;height:100svh;min-height:600px}}
+@media(min-width:961px) and (max-height:820px){.hero h1{font-size:clamp(40px,4.4vw,58px)}.hero .lede{font-size:18px;margin-top:14px}.ctas{margin-top:26px}.facts{margin-top:30px;padding-top:18px}}
+@media(min-width:961px) and (max-height:660px){.facts{display:none}}
+@media(max-width:960px){
+  .hero{display:block}
+  .hero .in{grid-template-columns:1fr;gap:0}
+  .hero-copy{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);display:flex;flex-direction:column;padding-block:28px 0}
+  .persona-m{display:block;flex:1 1 0;min-height:140px;width:100%;object-fit:contain;object-position:50% 0;margin-top:28px;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  .facts{display:none}
+  .stage{height:660px;min-height:0}
+  .stage .persona{display:none}
+  .stage .phone{left:50%;transform:translateX(-50%);width:min(316px,100%);height:600px}
+  .toast{left:auto;right:0;top:12px;min-width:0;max-width:200px;padding:9px 12px 9px 9px}
+  .toast .ic{width:30px;height:30px}
+}
+@media(max-width:520px){.hero .ctas .btn-line{display:none}.toast{display:none}.hero h1{font-size:clamp(34px,10vw,42px)}.hero .lede{font-size:17px}.hero .ctas .btn{padding:12px 18px;font-size:16px}}
+
+/* phone (rebuilt WhatsApp, vector) */
+.phone{width:min(320px,100%);height:640px;border-radius:48px;background:#111;padding:10px;flex:none;box-shadow:0 30px 60px -20px rgba(12,33,51,.45)}
+.hero .phone,.mode .phone{border-radius:48px 48px 0 0;padding-bottom:0}
+.hero .phone .scr,.mode .phone .scr{border-radius:38px 38px 0 0}
+.phone.sm{height:600px}
+.scr{height:100%;border-radius:38px;overflow:hidden;background:#EFEAE2;display:flex;flex-direction:column;font-family:-apple-system,'SF Pro Text','Helvetica Neue',Arial,sans-serif;color:#111}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-size:14px;font-weight:600;background:#F6F6F6}
+.sbar svg{height:11px;width:60px}
+.wbar{display:flex;align-items:center;gap:9px;padding:6px 12px 9px;background:#F6F6F6;border-bottom:.5px solid #D9D9D9}
+.wbar .bk{width:11px;height:18px;flex:none}
+.wbar img{width:34px;height:34px;border-radius:50%;flex:none}
+.wbar .nm{font-size:15.5px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbar .st{font-size:12px;color:#6B6B6B;line-height:1.2}
+.wbar .ics{margin-left:auto;display:flex;gap:18px;flex:none}
+.wbar .ics svg{width:22px;height:22px}
+.chat{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 10px 6px;gap:6px;
+  background:#EFEAE2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23E0D8CC' stroke-width='1.2'%3E%3Ccircle cx='14' cy='16' r='5'/%3E%3Cpath d='M38 10h10v9H38z'/%3E%3Cpath d='M10 46l6-7 6 7z'/%3E%3Ccircle cx='46' cy='47' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+.chat.live{justify-content:flex-start;overflow-y:auto;scrollbar-width:none}
+.chat.live::-webkit-scrollbar{display:none}
+.day{align-self:center;background:#fff;color:#555;font-size:11.5px;padding:3px 10px;border-radius:7px;margin-bottom:4px;box-shadow:0 1px .5px rgba(0,0,0,.08)}
+.b{max-width:86%;padding:6px 9px 5px;border-radius:9px;font-size:14px;line-height:1.38;box-shadow:0 1px .5px rgba(0,0,0,.12);background:#fff;align-self:flex-start;overflow-wrap:anywhere;flex:none}
+.b.me{background:#D9FDD3;align-self:flex-end}
+.b .t{float:right;font-size:10.5px;color:#667781;margin:6px 0 -4px 10px;line-height:1.6;white-space:nowrap}
+.b .t svg{width:15px;height:10px;vertical-align:-1px;margin-left:2px}
+.b ul{margin:4px 0 2px 16px}
+.b li{margin-bottom:1px}
+.b .q{display:block;background:#F2F2F2;border-left:3px solid #06CF9C;border-radius:5px;padding:4px 8px;margin-bottom:5px;font-size:12.5px;color:#555}
+.b .q b{display:block;color:#06A884;font-size:12.5px}
+.b.pic{padding:3px 3px 5px;width:82%}
+.b.pic .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 6px 6px;font-size:12.5px;font-weight:600;line-height:1.25}
+.b.pic .ph small{display:block;font-size:10.5px;font-weight:400;color:#667781}
+.b.pic .tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#EFE6D2;color:#8A6B2E;padding:2px 6px;border-radius:4px;flex:none}
+.b.pic img{width:100%;border-radius:6px;aspect-ratio:3/2;object-fit:cover;object-position:top}
+.b.pic .t{margin:4px 4px -2px 10px}
+.voice{display:flex;align-items:center;gap:9px;width:214px;padding:2px 0}
+.voice .pl{width:0;height:0;border-left:11px solid #54656F;border-top:7px solid transparent;border-bottom:7px solid transparent;flex:none}
+.voice .av{width:34px;height:34px;border-radius:50%;background:#C9D3DA;flex:none;display:grid;place-items:center}
+.voice .av svg{width:18px;height:18px}
+.wave{display:flex;align-items:center;gap:2px;height:22px;flex:1}
+.wave i{display:block;width:2px;border-radius:2px;background:#8FA0AA}
+.wave i.on{background:#34B7F1}
+.vt{font-size:10.5px;color:#667781;margin-left:22px}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9AA3A9;animation:bl 1.15s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.b.pop{animation:pop .3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.winput{display:flex;align-items:center;gap:10px;padding:8px 12px 18px;background:#F6F6F6}
+.winput svg{width:22px;height:22px;flex:none}
+.winput .fld{flex:1;height:34px;border-radius:18px;background:#fff;border:.5px solid #DADADA}
+
+/* about */
+.about-top{display:grid;grid-template-columns:320px minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:center}
+.about h2{max-width:none}
+.about .big{font-size:clamp(19px,1.8vw,23px);line-height:1.55;color:#33404C;margin-top:24px;max-width:none}
+.about .big strong{color:var(--navy)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pills span{font-size:15px;font-weight:600;color:var(--navy);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.cmp-wrap{margin-top:clamp(64px,8vw,100px)}
+.cmp-wrap h3{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(24px,2.4vw,30px);margin-bottom:24px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.cmp-col{padding:8px 32px 18px}
+.cmp-col.old{background:#FAFBFC}
+.cmp-col.new{background:var(--navy);color:#fff}
+.cmp-col h4{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:17px;letter-spacing:.03em;padding:20px 0 14px;color:var(--mute)}
+.cmp-col.new h4{color:var(--cyan)}
+.cmp-col li{list-style:none;display:flex;gap:12px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);font-size:18px}
+.cmp-col.old li{color:#7D8792}
+.cmp-col.new li{border-top-color:rgba(255,255,255,.12);font-weight:600}
+.cmp-col li::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-2px);background:#C3CBD3}
+.cmp-col.new li::before{background:var(--cyan)}
+@media(max-width:900px){.about-top{grid-template-columns:1fr}.about-top .phone{margin:0 auto;order:2}}
+@media(max-width:620px){.cmp-col{padding:4px 18px 10px}.cmp-col li{font-size:15.5px;padding:11px 0;gap:9px}.cmp-col h4{font-size:15px}}
+@media(max-width:400px){.cmp{grid-template-columns:1fr}}
+
+/* features */
+.features{background:var(--tint)}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #D6DFE8;border-left:1px solid #D6DFE8}
+.f{padding:30px 26px 34px;border-right:1px solid #D6DFE8;border-bottom:1px solid #D6DFE8;background:#fff}
+.f svg{width:30px;height:30px;stroke:var(--cyan-d);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.f h3{margin-top:18px}
+.f p{font-size:16px;color:var(--mute);margin-top:6px}
+.f.dark{background:var(--navy)}
+.f.dark svg{stroke:var(--cyan)}
+.f.dark h3{color:#fff}.f.dark p{color:#B5C7D6}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.f{padding:20px 16px 22px}.f svg{width:26px;height:26px}.f h3{font-size:16px;margin-top:12px}.f p{font-size:14.5px;line-height:1.45}}
+
+/* modes */
+.modes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.mode{background:var(--tint);border-radius:28px;padding:clamp(28px,4vw,44px) clamp(24px,4vw,44px) 0;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;overflow:hidden}
+.mode>*{align-self:start}
+.mode .kind{font-size:15px;font-weight:600;color:var(--cyan-d)}
+.mode h3{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(28px,2.8vw,36px);line-height:1.05;margin-top:6px}
+.mode p{color:#3C4955;margin-top:14px;max-width:30em}
+.mode .who{margin-top:18px;font-size:15.5px;color:var(--mute);padding-left:14px;border-left:2px solid var(--teal)}
+.mode .phone{margin:36px auto 0;height:470px;align-self:end}
+@media(max-width:860px){.modes-grid{grid-template-columns:1fr}.mode{display:flex;flex-direction:column}}
+
+/* before / after */
+.ba{}
+.ba-r{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.ba-r .o{color:#7D8792;font-size:18px}
+.ba-r .n{color:var(--navy);font-size:clamp(19px,1.8vw,22px);font-weight:700}
+.ba-r svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:2}
+.ba-h{padding:0 0 14px}
+.ba-h span{font-family:var(--display);text-transform:uppercase;font-size:15px;letter-spacing:.04em;color:var(--mute);font-weight:500}
+@media(max-width:620px){.ba-r{grid-template-columns:1fr;gap:4px}.ba-r svg{display:none}.ba-h{display:none}.ba-r .o::before{content:"Hoje: "}}
+
+/* implementation */
+.how{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.step{padding-right:32px}
+.step .bar{height:6px;border-radius:3px;margin-bottom:28px}
+.step .ph{font-family:var(--display);text-transform:uppercase;font-size:24px;font-weight:500;color:var(--navy)}
+.step h3{font-size:17px;margin-top:22px}
+.step p{font-size:16px;color:var(--mute);margin-top:4px}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:44px}.step{padding:0}}
+
+/* closing */
+.close{background:var(--navy);color:#fff;padding-bottom:0;overflow:hidden}
+.close .in{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:end}
+.close-copy{padding-bottom:clamp(64px,8vw,110px)}
+.close h2{color:#fff;max-width:14em}
+.close .lede{color:#B5C7D6}
+.close .btn-line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.close .btn-line:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.qr{display:flex;align-items:center;gap:16px;margin-top:40px;font-size:15px;color:#B5C7D6}
+.qr img{width:96px;border-radius:10px;background:#fff;padding:6px}
+@media(max-width:860px){.close .in{grid-template-columns:1fr}.close-copy{padding-bottom:0}.close-art{max-width:220px;margin:0 auto}.qr{display:none}}
+
+footer{background:var(--navy-d);color:#8FA6BA;font-size:15px;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap}
+footer img{height:24px;width:auto}
+footer nav{display:flex;gap:24px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .sky{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;display:none;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.fab svg{width:28px;height:28px}
+@media(max-width:700px){.fab{display:grid;opacity:0;pointer-events:none;transform:scale(.8);transition:opacity .3s,transform .3s}.fab.on{opacity:1;pointer-events:auto;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typing i,.b.pop{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.700.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+    <symbol id="ticks" viewBox="0 0 16 10"><path d="M1 5.5l2.6 2.6L9.5 2M6.5 8.1l.4.4L13 2" fill="none" stroke="#53BDEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="sbar" viewBox="0 0 66 12"><g fill="#111"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="6" width="3" height="6" rx=".8"/><rect x="10" y="3.5" width="3" height="8.5" rx=".8"/><rect x="15" y="1" width="3" height="11" rx=".8"/><path d="M30 3.2a9 9 0 0 1 11.4 0l-1.3 1.5a7 7 0 0 0-8.8 0zM32.3 6a5.4 5.4 0 0 1 6.8 0l-1.3 1.5a3.4 3.4 0 0 0-4.2 0zM34.6 8.8a1.8 1.8 0 0 1 2.2 0l-1.1 1.4z"/><rect x="45" y=".5" width="19" height="11" rx="3" fill="none" stroke="#111" opacity=".45"/><rect x="47" y="2.5" width="13" height="7" rx="1.5"/><rect x="64.6" y="4" width="1.4" height="4" rx=".7" opacity=".45"/></g></symbol>
+    <symbol id="back" viewBox="0 0 11 18"><path d="M9.5 1.5L2 9l7.5 7.5" fill="none" stroke="#007AFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="cam" viewBox="0 0 24 24"><g fill="none" stroke="#007AFF" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3z"/></g></symbol>
+    <symbol id="call" viewBox="0 0 24 24"><path d="M6.6 3.5c.6-.2 1.2 0 1.5.6l1.4 3c.3.6.1 1.2-.4 1.600l-1.5 1.2a11 11 0 0 0 6.5 6.5l1.2-1.5c.4-.5 1-.7 1.6-.4l3 1.4c.6.3.8.9.6 1.5-.6 2-2.3 3.200-4.3 2.900A15.3 15.3 0 0 1 3.7 7.8c-.3-2 .9-3.700 2.9-4.300z" fill="none" stroke="#007AFF" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#007AFF" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><g fill="none" stroke="#007AFF" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
+    <symbol id="camin" viewBox="0 0 24 24"><g fill="none" stroke="#007AFF" stroke-width="1.7" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></g></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="in nav">
+    <a class="brand" href="#" aria-label="MIA, início"><img class="lt" src="assets/logo-mark-white.webp" alt="MIA" width="446" height="129"><img class="dk" src="assets/logo-mark.webp" alt="" width="446" height="129"></a>
+    <ul id="navlinks">
+      <li><a href="#mia">A MIA</a></li>
+      <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#modos">Modos</a></li>
+      <li><a href="#implementacao">Implementação</a></li>
+    </ul>
+    <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">Fale com a MIA</a>
+    <button class="menu-btn" id="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navlinks"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div class="hero-copy">
+      <h1>A vendedora com IA da sua marca, <em>no WhatsApp</em></h1>
+      <p class="lede">Plataforma de IA conversacional, com a sua marca, seu tom, seu catálogo. A MIA atende representantes e clientes a qualquer hora, com dados reais do seu sistema.</p>
+      <div class="ctas">
+        <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Converse com a MIA agora</a>
+        <a class="btn btn-line" href="#mia">Como funciona</a>
+      </div>
+      <img class="persona-m" src="assets/mia.webp" alt="" width="484" height="784">
+      <div class="facts">
+        <div><b>24/7</b><span>sem fila e sem folga</span></div>
+        <div><b>Áudio e foto</b><span>entende como uma pessoa</span></div>
+        <div><b>Dado real</b><span>catálogo, estoque e pedidos</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <img class="persona" src="assets/mia.webp" alt="Ilustração da MIA" width="484" height="784">
+      <div class="phone" role="img" aria-label="Demonstração: uma lojista compra vestidos no atacado conversando com a MIA">
+        <div class="scr">
+          <div class="sbar"><span>11:20</span><svg><use href="#sbar"/></svg></div>
+          <div class="wbar"><svg class="bk"><use href="#back"/></svg><img src="assets/mia-avatar.webp" alt=""><div><div class="nm">MIA · Atelier Nova</div><div class="st" id="st">online</div></div><div class="ics"><svg><use href="#cam"/></svg><svg><use href="#call"/></svg></div></div>
+          <div class="chat live" id="chat"></div>
+          <div class="winput"><svg><use href="#plus"/></svg><span class="fld"></span><svg><use href="#camin"/></svg><svg><use href="#mic"/></svg></div>
+        </div>
+      </div>
+      <div class="toast" id="toast" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" id="toast-ic"></svg></span><span><small id="toast-k"></small><b id="toast-v"></b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="mia">
+  <div class="in">
+    <div class="about-top">
+      <div class="phone sm">
+        <div class="scr">
+          <div class="sbar"><span>15:38</span><svg><use href="#sbar"/></svg></div>
+          <div class="wbar"><svg class="bk"><use href="#back"/></svg><img src="assets/mia-avatar.webp" alt=""><div><div class="nm">Mia (Ima Têxtil)</div><div class="st">online</div></div><div class="ics"><svg><use href="#cam"/></svg><svg><use href="#call"/></svg></div></div>
+          <div class="chat">
+            <span class="day">Hoje</span>
+            <div class="b me">Oi, com quem eu falo? Pode me ajudar?<span class="t">15:37<svg><use href="#ticks"/></svg></span></div>
+            <div class="b"><span class="q"><b>Você</b>Oi, com quem eu falo? Pode me ajudar?</span>Oi! Você fala com a <b>Mia</b>, assistente virtual da <b>Ima Têxtil</b> 😊 Posso te ajudar com:
+              <ul><li><b>busca de tecidos</b> por nome ou código</li><li><b>estoque</b> PE e PI</li><li><b>books</b> de produtos</li><li><b>status</b> de pedido</li><li><b>pedidos em aberto</b> e <b>promoções</b></li></ul>
+              Me manda o que você precisa que eu vejo pra você.<span class="t">15:38</span></div>
+          </div>
+          <div class="winput"><svg><use href="#plus"/></svg><span class="fld"></span><svg><use href="#camin"/></svg><svg><use href="#mic"/></svg></div>
+        </div>
+      </div>
+      <div>
+        <h2>Com o nome que você quiser</h2>
+        <p class="big">A MIA é uma <strong>assistente de vendas com inteligência artificial</strong> que conversa no WhatsApp com naturalidade. Entende texto, imagem e áudio e responde na hora com os dados do seu catálogo, estoque e pedidos.</p>
+        <p class="big"><strong>Sem respostas genéricas. Com o nome, o tom e o catálogo da sua marca.</strong></p>
+        <div class="pills"><span>Seu nome</span><span>Seu tom de voz</span><span>Seu catálogo</span><span>Seu sistema</span></div>
+      </div>
+    </div>
+    <div class="cmp-wrap">
+      <h3>Muito mais que um chatbot</h3>
+      <div class="cmp">
+        <div class="cmp-col old"><h4>Chatbot comum</h4><ul>
+          <li>Respostas prontas</li><li>Não conhece sua empresa</li><li>Precisa de fluxos fixos</li><li>Só responde</li><li>Não aprende a coleção</li><li>Conversa isolada</li></ul></div>
+        <div class="cmp-col new"><h4>MIA</h4><ul>
+          <li>Conversa naturalmente</li><li>Conhece catálogo, estoque e pedidos</li><li>Entende perguntas livres</li><li>Recomenda e conduz a venda</li><li>Já conhece os novos produtos</li><li>Integrada ao sistema da empresa</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="recursos">
+  <div class="in">
+    <div class="head">
+      <h2>O que a MIA faz numa conversa</h2>
+      <p class="lede">Enquanto um chatbot segue um roteiro, a MIA entende, consulta e vende.</p>
+    </div>
+    <div class="fgrid">
+      <div class="f"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><h3>Busca inteligente</h3><p>Encontra produtos por nome, código ou apelido.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/><path d="M7 8h1.5M16 8h1.5"/></svg><h3>Catálogos automáticos</h3><p>Monta catálogos personalizados em segundos.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg><h3>Pedidos</h3><p>Consulta status e aprovações em tempo real.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 3 4 2-2 4h-2v9H8v-9H6L4 8l4-2z"/></svg><h3>Produtos</h3><p>Mostra fotos, cores, preços e estoque.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.6 0-.9.7-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h3>Coleções</h3><p>Apresenta tendências, cartelas e campanhas.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><h3>Conversa natural</h3><p>Entende texto, imagem e áudio.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5M14 15c.9-.6 1.9-1 3-1 2.2 0 4 2 4 4.5"/></svg><h3>Atendimento híbrido</h3><p>Passa a conversa para alguém do seu time quando precisa.</p></div>
+      <div class="f dark"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></svg><h3>Ligada ao seu sistema</h3><p>Todas as funções consultam os dados da empresa, na hora.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="modes" id="modos">
+  <div class="in">
+    <div class="head">
+      <h2>A mesma MIA, dois públicos</h2>
+      <p class="lede">Um modo para o seu time comercial, outro para o seu cliente final. Os dois no WhatsApp, com os mesmos dados.</p>
+    </div>
+    <div class="modes-grid">
+      <article class="mode">
+        <span class="kind">Para a equipe de vendas</span>
+        <h3>MIA Copiloto</h3>
+        <p>O escritório na palma da mão do representante: consulta preço, estoque, catálogo e status de pedidos em segundos, para toda a força de vendas ao mesmo tempo.</p>
+        <p class="who">Representantes, atacado e showroom.</p>
+        <div class="phone">
+          <div class="scr">
+            <div class="sbar"><span>15:40</span><svg><use href="#sbar"/></svg></div>
+            <div class="wbar"><svg class="bk"><use href="#back"/></svg><img src="assets/mia-avatar.webp" alt=""><div><div class="nm">Mia (Ima Têxtil)</div><div class="st">online</div></div><div class="ics"><svg><use href="#cam"/></svg><svg><use href="#call"/></svg></div></div>
+            <div class="chat">
+              <div class="b me"><div class="voice"><span class="pl"></span><span class="wave" data-n="30" data-p=".4"></span><span class="av"><svg><use href="#mic"/></svg></span></div><span class="vt">0:10</span><span class="t">15:40<svg><use href="#ticks"/></svg></span></div>
+              <div class="b"><span class="q"><b>Você</b>🎤 Mensagem de voz (0:10)</span>Claro! Para o código <b>535492</b>:
+                <ul><li><b>Produto:</b> Paradise Air Flow Tinto Imp. 1,47 m, poliéster 100%, 240 g/m</li><li><b>Estoque PE:</b> 21.141,4 m</li><li><b>Estoque PI:</b> 0 m</li></ul>
+                Se quiser, também posso te mandar o <b>book</b> desse produto.<span class="t">15:40</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="mode">
+        <span class="kind">Para o cliente final</span>
+        <h3>MIA Vendas</h3>
+        <p>A vendedora que trabalha 24h, todos os dias: entende o que o cliente procura, sugere peças, tira dúvidas de tamanho, cor e disponibilidade, mostra o produto e conduz até o pedido. Segura os picos de campanha e lançamento.</p>
+        <p class="who">Direto no WhatsApp da loja ou da marca.</p>
+        <div class="phone">
+          <div class="scr">
+            <div class="sbar"><span>09:53</span><svg><use href="#sbar"/></svg></div>
+            <div class="wbar"><svg class="bk"><use href="#back"/></svg><img src="assets/mia-avatar.webp" alt=""><div><div class="nm">Mia</div><div class="st">online</div></div><div class="ics"><svg><use href="#cam"/></svg><svg><use href="#call"/></svg></div></div>
+            <div class="chat">
+              <div class="b me">tem foto da Calça Sofia?<span class="t">09:52<svg><use href="#ticks"/></svg></span></div>
+              <div class="b pic"><div class="ph"><span>Calça Sofia<small>AN240102</small></span><span class="tag">Calças</span></div><img src="assets/produtos/calca-sofia.webp" alt="Calça Sofia, frente e costas" loading="lazy"><span class="t">09:53</span></div>
+              <div class="b">Aqui está! Quer que eu te mande a tabela de medidas ou mostre outras opções de calça?<span class="t">09:53</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="in">
+    <div class="head">
+      <h2>Menos espera, mais vendas</h2>
+      <p class="lede">O que muda no dia a dia do comercial quando a MIA entra na operação.</p>
+    </div>
+    <div class="ba">
+      <div class="ba-r ba-h"><span>Operação tradicional</span><span></span><span>Com a MIA</span></div>
+      <div class="ba-r"><span class="o">Cliente e representante esperam resposta</span><svg><use href="#arrow"/></svg><span class="n">Resposta instantânea, 24/7</span></div>
+      <div class="ba-r"><span class="o">Estoque e preço desencontrados</span><svg><use href="#arrow"/></svg><span class="n">Dado real do sistema, na hora</span></div>
+      <div class="ba-r"><span class="o">Catálogo montado à mão</span><svg><use href="#arrow"/></svg><span class="n">Catálogo gerado em segundos</span></div>
+      <div class="ba-r"><span class="o">Coleção nova exige retreinar a equipe</span><svg><use href="#arrow"/></svg><span class="n">A MIA já conhece tudo, até os nomes de mercado</span></div>
+      <div class="ba-r"><span class="o">Um cliente atendido por vez</span><svg><use href="#arrow"/></svg><span class="n">Todos ao mesmo tempo, sem fila</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="implementacao">
+  <div class="in">
+    <div class="head">
+      <h2>Como a MIA entra na sua empresa</h2>
+      <p class="lede">Três fases, com a nossa equipe acompanhando de perto do primeiro ajuste à operação em escala.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="bar" style="background:var(--navy)"></div><div class="ph">Setup</div>
+        <h3>Configuração rápida</h3><p>Conta criada e perfil da empresa e da sua MIA definidos: nome, tom e o que ela pode fazer.</p>
+        <h3>WhatsApp</h3><p>Use o seu número ou o do nosso provedor parceiro para abrir o canal.</p></div>
+      <div class="step"><div class="bar" style="background:var(--cyan-d)"></div><div class="ph">Piloto</div>
+        <h3>Piloto e refinamento</h3><p>Num ambiente de testes, ajustamos respostas e comportamento até chegar no desempenho esperado.</p>
+        <h3>Integração</h3><p>Conexão com ERP, CRM, marketplaces e plataformas de pagamento.</p></div>
+      <div class="step"><div class="bar" style="background:var(--teal)"></div><div class="ph">Operação</div>
+        <h3>Acompanhamento em tempo real</h3><p>Painéis com conversas, uso e indicadores de venda.</p>
+        <h3>Escala</h3><p>A MIA chega a toda a operação e evolui conforme o que os usuários pedem.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="contato">
+  <div class="in">
+    <div class="close-copy">
+      <h2>A MIA não é só uma IA. É a inteligência comercial da sua empresa.</h2>
+      <p class="lede">Mande um oi e veja na prática como ela atende.</p>
+      <div class="ctas">
+        <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Fale com a MIA no WhatsApp</a>
+        <a class="btn btn-line" href="https://www.instagram.com/mia.inteligencia" target="_blank" rel="noopener">@mia.inteligencia</a>
+      </div>
+      <div class="qr"><img src="assets/qr-whatsapp.webp" alt="QR code para conversar com a MIA no WhatsApp" width="240" height="239" loading="lazy"><span>No computador? Aponte a câmera<br>do celular para conversar com a MIA.</span></div>
+    </div>
+    <div class="close-art"><img src="assets/mia.webp" alt="" width="484" height="784" loading="lazy"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <img src="assets/logo-mark-white.webp" alt="MIA" width="446" height="129">
+    <nav><a class="js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/mia.inteligencia" target="_blank" rel="noopener">Instagram</a></nav>
+    <span>© <span id="yr">2026</span> MIA Inteligência · Powered by <a class="sky" href="https://skysalesai.com" target="_blank" rel="noopener">Skysales</a></span>
+  </div>
+</footer>
+
+<a class="fab js-wa" href="#" target="_blank" rel="noopener" aria-label="Fale com a MIA no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+{
+  const WA='https://wa.me/553182060558?text='+encodeURIComponent('Oi, tudo bem? Queria saber mais sobre você e sobre o que você é capaz de fazer.');
+  document.querySelectorAll('.js-wa').forEach(a=>a.href=WA);
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  const hd=document.getElementById('top');
+  const fab=document.querySelector('.fab');
+  const onScroll=()=>{hd.classList.toggle('scrolled',scrollY>40);fab.classList.toggle('on',scrollY>innerHeight*.8)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const mb=document.getElementById('menu');
+  const setMenu=o=>{hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');mb.querySelector('path').setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16')};
+  mb.addEventListener('click',()=>setMenu(!hd.classList.contains('open')));
+  document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+  // ondas dos áudios
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  document.querySelectorAll('.wave').forEach(w=>{
+    const n=+w.dataset.n,p=+w.dataset.p;
+    w.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i/n<p?'on':''}" style="height:${4+Math.round(rnd()*16)}px"></i>`).join('');
+  });
+
+  // conversa ao vivo do hero
+  const chat=document.getElementById('chat'),st=document.getElementById('st');
+  const tk='<svg><use href="#ticks"/></svg>';
+  const pic=(code,name,file)=>`<div class="ph"><span>${name}<small>${code}</small></span><span class="tag">Vestidos</span></div><img src="assets/produtos/${file}.webp" alt="${name}">`;
+  const script=[
+    {me:1,t:'oi mia',h:'11:20'},
+    {d:1500,cap:['Lojista identificada','Tamires · atacado','user'],t:'Oi, Tamires! 😊 Eu sou a <b>MIA</b>, a IA de atendimento comercial da <b>Atelier Nova</b>. O que você quer ver primeiro?',h:'11:20'},
+    {me:1,d:1600,t:'quero ver os vestidos',h:'11:21'},
+    {d:2000,cap:['Consultou o catálogo','3 vestidos encontrados','search'],t:'Encontrei <b>3 vestidos</b> da coleção <b>Essência Natural</b>:<ul><li><b>Aurora</b>, R$ 239,90, midi evasê</li><li><b>Cecília</b>, R$ 269,90, longo em crepe</li><li><b>Stella</b>, R$ 229,90, chemise</li></ul>Grade PP ao GG, mínimo de 6 peças. Quer as fotos?',h:'11:21'},
+    {me:1,d:1500,t:'quero sim',h:'11:22'},
+    {pic:1,d:1800,cap:['Enviou fotos reais','Coleção Essência Natural','image'],t:pic('AN240104','Vestido Aurora','vestido-aurora'),h:'11:22'},
+    {pic:1,d:800,t:pic('AN240111','Vestido Cecília','vestido-cecilia'),h:'11:22'},
+    {pic:1,d:800,t:pic('AN240117','Vestido Stella','vestido-stella'),h:'11:22'},
+    {me:1,d:1800,t:'qual a cintura do Stella no M?',h:'11:23'},
+    {d:1900,cap:['Conferiu a tabela de medidas','Stella M · cintura 72–76 cm','ruler'],t:'No <b>M</b>, a cintura do Stella vai de <b>72 a 76 cm</b>. Ele tem cinto faixa, então dá para ajustar no corpo.',h:'11:23'},
+    {me:1,d:1700,t:'e o prazo pra Belo Horizonte?',h:'11:24'},
+    {d:1900,cap:['Calculou o prazo','BH/MG · 4 a 7 dias úteis','truck'],t:'Para <b>BH/MG</b>: pronta entrega sai em até 2 dias úteis e o transporte leva de 2 a 5. Estimativa de <b>4 a 7 dias úteis</b>.',h:'11:24'},
+    {me:1,d:1700,t:'fecha 6 do Stella no M então',h:'11:25'},
+    {d:1900,cap:['Pedido montado','6 peças · R$ 1.379,40','check'],t:'Fechado! <b>6× Vestido Stella</b>, tam. M, preto.<br>Total: <b>R$ 1.379,40</b> ✅<br>Deixo o pedido montado para o time comercial aprovar?',h:'11:25'}
+  ];
+  const ICONS={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',ruler:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',truck:'<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>'};
+  const toast=document.getElementById('toast');
+  const showCap=c=>{
+    toast.classList.remove('on');
+    setTimeout(()=>{
+      document.getElementById('toast-ic').innerHTML=ICONS[c[2]];
+      document.getElementById('toast-k').textContent=c[0];
+      document.getElementById('toast-v').textContent=c[1];
+      toast.classList.toggle('done',c[2]==='check');
+      toast.classList.add('on');
+    },250);
+  };
+  let timers=[];
+  const add=(m,anim)=>{
+    if(m.cap)showCap(m.cap);
+    const b=document.createElement('div');
+    b.className='b'+(m.me?' me':'')+(m.pic?' pic':'')+(anim?' pop':'');
+    b.innerHTML=m.t+`<span class="t">${m.h}${m.me?tk:''}</span>`;
+    chat.appendChild(b);
+    b.querySelectorAll('img').forEach(i=>i.addEventListener('load',()=>{chat.scrollTop=chat.scrollHeight}));
+    chat.scrollTo({top:chat.scrollHeight,behavior:anim?'smooth':'auto'});
+  };
+  const run=()=>{
+    timers.forEach(clearTimeout);timers=[];chat.innerHTML='<span class="day">Hoje</span>';st.textContent='online';toast.classList.remove('on');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){script.forEach(m=>add(m,false));return}
+    let t=600;
+    script.forEach(m=>{
+      t+=m.d||700;
+      if(!m.me){timers.push(setTimeout(()=>{
+        if(!document.getElementById('tp')){const b=document.createElement('div');b.className='b';b.id='tp';b.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';chat.appendChild(b);chat.scrollTo({top:chat.scrollHeight,behavior:'smooth'})}
+        st.textContent='digitando…';
+      },t-750))}
+      timers.push(setTimeout(()=>{document.getElementById('tp')?.remove();st.textContent='online';add(m,true)},t));
+    });
+    timers.push(setTimeout(run,t+7000));
+  };
+  ['aurora','cecilia','stella'].forEach(n=>{new Image().src='assets/produtos/vestido-'+n+'.webp'});
+  run();
+}
+</script>
+</body>
+</html>
